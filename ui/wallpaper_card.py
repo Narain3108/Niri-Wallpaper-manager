@@ -12,7 +12,7 @@ class WallpaperCard(Gtk.Box):
     """
 
     def __init__(self, wallpaper: Wallpaper, thumbnail_service):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        super().__init__()
         self.add_css_class("wallpaper-card")
         self.set_margin_top(8)
         self.set_margin_bottom(8)
@@ -22,30 +22,32 @@ class WallpaperCard(Gtk.Box):
         self.wallpaper = wallpaper
         self._thumbnail_service = thumbnail_service
         
+        self.overlay = Gtk.Overlay()
+        
         # Image Widget
         self.picture = Gtk.Picture()
-        self.picture.set_size_request(160, 120) # Smaller thumbnail size
+        self.picture.set_size_request(160, 120)
         self.picture.set_can_shrink(True)
-        self.picture.set_content_fit(Gtk.ContentFit.CONTAIN) # Ensure full image is visible
+        self.picture.set_content_fit(Gtk.ContentFit.CONTAIN)
         self.picture.add_css_class("wallpaper-thumbnail")
         
-        # Details Box
-        details_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        self.overlay.set_child(self.picture)
+        
+        # Text Overlay Box (Background)
+        self.text_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self.text_box.set_valign(Gtk.Align.END)
+        self.text_box.add_css_class("wallpaper-text-overlay")
         
         self.filename_label = Gtk.Label(label=wallpaper.filename)
         self.filename_label.set_ellipsize(Pango.EllipsizeMode.END)
-        self.filename_label.set_halign(Gtk.Align.START)
+        self.filename_label.set_halign(Gtk.Align.CENTER)
+        self.filename_label.set_hexpand(True)
         self.filename_label.add_css_class("wallpaper-filename")
         
-        self.res_label = Gtk.Label(label=wallpaper.resolution_str)
-        self.res_label.set_halign(Gtk.Align.START)
-        self.res_label.add_css_class("wallpaper-resolution")
+        self.text_box.append(self.filename_label)
+        self.overlay.add_overlay(self.text_box)
         
-        details_box.append(self.filename_label)
-        details_box.append(self.res_label)
-        
-        self.append(self.picture)
-        self.append(details_box)
+        self.append(self.overlay)
         
         # Request Thumbnail
         self._load_thumbnail()

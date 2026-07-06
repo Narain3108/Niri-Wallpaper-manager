@@ -24,8 +24,9 @@ class WallpaperGrid(Gtk.ScrolledWindow):
         
         self.flowbox = Gtk.FlowBox()
         self.flowbox.set_valign(Gtk.Align.START)
-        self.flowbox.set_max_children_per_line(10)
-        self.flowbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.flowbox.set_max_children_per_line(4)
+        self.flowbox.set_min_children_per_line(4)
+        self.flowbox.set_selection_mode(Gtk.SelectionMode.NONE) # We handle clicks manually via activation
         self.flowbox.set_homogeneous(True)
         self.flowbox.connect("child-activated", self._on_child_activated)
         
