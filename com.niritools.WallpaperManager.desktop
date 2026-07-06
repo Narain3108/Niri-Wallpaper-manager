@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Wallpaper Manager
+Comment=Manage wallpapers for Niri and swaybg
+Exec=python3 /home/butcher/Desktop/NiriTools/wallpaper_manager/main.py
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Utility;Settings;DesktopSettings;
+StartupWMClass=Wallpaper Manager

@@ -1,0 +1,134 @@
+/* Catppuccin Mocha Color Palette */
+@define-color base #1e1e2e;
+@define-color mantle #181825;
+@define-color crust #11111b;
+@define-color text #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color surface2 #585b70;
+@define-color blue #89b4fa;
+@define-color lavender #b4befe;
+
+/* Global Window styling */
+window {
+    background-color: @base;
+    color: @text;
+    font-family: "Inter", "Roboto", "Ubuntu", sans-serif;
+}
+
+/* Header Bar Styling */
+headerbar {
+    background-color: @mantle;
+    border-bottom: 1px solid @crust;
+    padding: 6px;
+}
+
+headerbar .title {
+    font-weight: 700;
+    font-size: 14pt;
+    color: @text;
+}
+
+/* Search Bar */
+searchbar {
+    background-color: @mantle;
+    border-bottom: 1px solid @crust;
+}
+entry {
+    background-color: @surface0;
+    color: @text;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+entry:focus {
+    border: 1px solid @blue;
+}
+
+/* Wallpaper Grid Layout */
+scrolledwindow {
+    background-color: @base;
+}
+
+/* Wallpaper Card Styling */
+.wallpaper-card {
+    background-color: @surface0;
+    border-radius: 12px;
+    padding: 8px;
+    transition: all 200ms ease-in-out;
+    border: 2px solid transparent;
+}
+
+.wallpaper-card:hover {
+    background-color: @surface1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transform: scale(1.02);
+}
+
+/* Note: FlowBox selection state */
+flowboxchild:selected .wallpaper-card {
+    background-color: @surface1;
+    border: 2px solid @blue;
+}
+
+/* Image within the card */
+.wallpaper-thumbnail {
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.wallpaper-filename {
+    font-weight: 600;
+    font-size: 11pt;
+    color: @text;
+}
+
+.wallpaper-resolution {
+    font-size: 9pt;
+    color: @subtext0;
+}
+
+/* Preview Panel */
+.preview-panel {
+    background-color: @mantle;
+    border-left: 1px solid @crust;
+    padding: 24px;
+    border-radius: 16px 0 0 16px;
+}
+
+.preview-image {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    margin-bottom: 16px;
+}
+
+.preview-title {
+    font-size: 16pt;
+    font-weight: 700;
+    color: @blue;
+    margin-bottom: 8px;
+}
+
+.preview-path {
+    font-size: 9pt;
+    color: @subtext0;
+    margin-bottom: 16px;
+}
+
+/* Apply Button */
+button.suggested-action {
+    background-color: @blue;
+    color: @crust;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: background-color 150ms ease;
+}
+
+button.suggested-action:hover {
+    background-color: @lavender;
+}
+button.suggested-action:disabled {
+    background-color: @surface2;
+    color: @subtext0;
+}
